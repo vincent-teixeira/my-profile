@@ -1,0 +1,240 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg:      #0f0e0c;
+      --bg2:     #161512;
+      --bg3:     #1e1c19;
+      --border:  #2a2924;
+      --text:    #f0ebe2;
+      --muted:   #6b6862;
+      --subtle:  #a3a09a;
+      --gold:    #c8a96e;
+      --gold-d:  #8a6c3a;
+    }
+ 
+    body {
+      background: var(--bg);
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+ 
+    .container {
+      width: 700px;
+      margin: 40px auto;
+    }
+ 
+    .card-white {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      animation: fadeUp 0.6s ease both;
+    }
+    .card-white:nth-child(2) { animation-delay: 0.12s; }
+    .card-white:nth-child(3) { animation-delay: 0.24s; }
+    .card-white:nth-child(4) { animation-delay: 0.36s; }
+    .card-white:nth-child(5) { animation-delay: 0.48s; }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .profile-header {
+      padding: 48px 52px 40px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+ 
+    .profile-info { flex: 1; }
+ 
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .name em { font-style: italic; color: var(--gold); }
+ 
+    .title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+ 
+ 
+ 
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+ 
+    .card-body { padding: 36px 52px; }
+ 
+    .about-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--subtle);
+    }
+ 
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+ 
+    .detail-item {
+      padding: 24px 52px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-item:nth-child(even) { border-right: none; }
+    .detail-item:nth-last-child(-n+2) { border-bottom: none; }
+ 
+    .detail-label {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+ 
+    .detail-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+ 
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      padding: 4px 11px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tag:hover { border-color: var(--gold); color: var(--gold); cursor: default; }
+ 
+    .sports-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+ 
+    .sport-item {
+      padding: 28px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .sport-item:last-child { border-right: none; }
+ 
+    .sport-icon { font-size: 1.8rem; margin-bottom: 10px; }
+ 
+    .sport-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+ 
+    .sport-desc {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+ 
+    /* ── SOCIAL LINKS ── */
+    .social-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--subtle);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .social-link:hover { color: var(--gold); border-color: var(--gold); }
+    .social-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 740px) {
+      .container { width: 100%; padding: 0 16px; margin: 24px auto; }
+      .profile-header { padding: 32px 24px 28px; gap: 20px; }
+      .avatar { width: 70px; height: 70px; }
+      .name { font-size: 1.6rem; }
+      .card-body { padding: 28px 24px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .detail-item { padding: 18px 24px; border-right: none !important; }
+      .detail-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .detail-item:last-child { border-bottom: none; }
+      .sports-grid { grid-template-columns: 1fr; }
+      .sport-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 20px 24px; text-align: left; display: flex; align-items: center; gap: 16px; }
+      .sport-item:last-child { border-bottom: none; }
+      .sport-icon { font-size: 1.4rem; margin-bottom: 0; }
+      .sport-info { flex: 1; }
+      .social-links { gap: 10px; }
+    }
+ 
+    @media (max-width: 480px) {
+      .profile-header { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
+      .card-body { padding: 24px 20px; }
+      .detail-item { padding: 16px 20px; }
+      .name { font-size: 1.4rem; }
+      .card-white:nth-child(5) { animation-delay: 0.48s; }
+    }
+ 
+    .footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer span { color: var(--gold); }
